@@ -20,24 +20,7 @@ BOOL hasDoneUpdate = NO;
 }
 
 + (BOOL)canLaunchAppWithBundleID:(NSString*)bundleID {
-	Class LSApplicationWorkspace_class = objc_getClass("LSApplicationWorkspace");
-	if (!LSApplicationWorkspace_class)
-		return NO;
-	id workspace = [LSApplicationWorkspace_class performSelector:@selector(defaultWorkspace)];
-	if (!workspace)
-		return NO;
-	SEL selector = NSSelectorFromString(@"openApplicationWithBundleID:");
-	NSInvocation* invocation = [NSInvocation invocationWithMethodSignature:[workspace methodSignatureForSelector:selector]];
-	[invocation setTarget:workspace];
-	[invocation setSelector:selector];
-	[invocation setArgument:&bundleID atIndex:2];
-
-	[invocation invoke];
-	// BOOL canLaunch = [workspace performSelector:@selector(openApplicationWithBundleID:) withObject:bundleID];
-	[NSThread sleepForTimeInterval:1.0];
-	BOOL canLaunch;
-	[invocation getReturnValue:&canLaunch];
-	return canLaunch;
+	return YES;
 }
 
 + (void)startVerifyGDAuth:(RootViewController*)root {
